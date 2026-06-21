@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>연금 맞벌이 | Grace of Wealth</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Pretendard', -apple-system, sans-serif;
+    color: #14241F;
+    background: #F5F1EA;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+
+  /* HEADER */
+  .header {
+    background: #F5F1EA;
+    border-bottom: 1px solid #D9D2C2;
+    padding: 18px 0;
+  }
+  .header .wordmark {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #0D5A4E;
+  }
+  .header .wordmark span { color: #6E8A1F; }
+
+  /* SERIES BAR */
+  .series-bar {
+    background: #0D5A4E;
+    color: #D8F247;
+    text-align: center;
+    padding: 8px 0;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .series-bar .ep-title { color: #F5F1EA; opacity: 0.85; font-weight: 400; }
+
+  /* FOOTER */
+  .footer {
+    background: #F5F1EA;
+    border-top: 1px solid #D9D2C2;
+    text-align: center;
+    padding: 28px 0;
+    font-size: 12px;
+    color: #5B5847;
+  }
+  .footer a { color: #0D5A4E; text-decoration: none; }
+  .prev-ep {
+    display: block;
+    background: #FFFFFF;
+    border: 1px solid #D9D2C2;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 0 0 20px;
+    text-align: left;
+    text-decoration: none;
+  }
+  .prev-ep .prev-tag { font-size: 11px; font-weight: 700; color: #6E8A1F; margin-bottom: 6px; }
+  .prev-ep .prev-title { font-size: 14px; font-weight: 700; color: #0D5A4E; }
+
+  /* HERO */
+  .hero {
+    background: #0D5A4E;
+    color: #F5F1EA;
+    padding: 64px 0;
+    text-align: center;
+  }
+  .hero .eyebrow {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: #D8F247;
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+  .hero h1 {
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-bottom: 16px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    background: #D8F247;
+    color: #0D5A4E;
+    padding: 0 6px;
+    border-radius: 3px;
+  }
+  .hero p {
+    font-size: 16px;
+    color: #F5F1EA;
+    opacity: 0.85;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  /* SECTION GENERIC */
+  section { padding: 56px 0; }
+  .label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #6E8A1F;
+    margin-bottom: 10px;
+  }
+  h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #0D5A4E;
+  }
+  .lede {
+    font-size: 15px;
+    color: #5B5847;
+    margin-bottom: 32px;
+    max-width: 540px;
+  }
+
+  /* CONCEPT CARDS */
+  .concept-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .concept-card {
+    background: #FFFFFF;
+    border-top: 3px solid #0D5A4E;
+    border-radius: 0 0 6px 6px;
+    padding: 20px 16px;
+  }
+  .concept-card .tag {
+    font-size: 12px;
+    font-weight: 500;
+    color: #6E8A1F;
+    margin-bottom: 8px;
+  }
+  .concept-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #0D5A4E;
+  }
+  .concept-card p {
+    font-size: 13px;
+    color: #5B5847;
+  }
+
+  /* ROTH IRA DETAIL */
+  .roth-callout {
+    background: #FFFFFF;
+    border: 1px solid #D9D2C2;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .roth-fact {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 20px;
+    border-top: 1px solid #EFEAE0;
+  }
+  .roth-fact:first-child { border-top: none; }
+  .roth-fact .f-label { font-size: 13px; color: #5B5847; min-width: 110px; flex-shrink: 0; }
+  .roth-fact .f-value { font-size: 14px; font-weight: 500; text-align: right; color: #14241F; }
+  .roth-why {
+    background: #0D5A4E;
+    color: #F5F1EA;
+    border-radius: 8px;
+    padding: 18px 20px;
+    font-size: 14px;
+  }
+  .roth-why b { font-weight: 700; color: #D8F247; }
+
+  /* PENSION STRUCTURE — NAVY POINT SECTION */
+  .pension-section {
+    background: #284C7D;
+    color: #F5F1EA;
+  }
+  .pension-section .label { color: #D8F247; }
+  .pension-section h2 { color: #FFFFFF; }
+  .pension-section .lede { color: #C7D2E3; }
+  .pension-structure {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    padding: 32px 24px;
+    text-align: center;
+  }
+  .pension-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .pension-box {
+    background: #F5F1EA;
+    border-radius: 8px;
+    padding: 18px 20px;
+    min-width: 150px;
+  }
+  .pension-box .num { font-size: 12px; color: #5B5847; margin-bottom: 4px; }
+  .pension-box .ttl { font-size: 15px; font-weight: 700; color: #0D5A4E; }
+  .pension-plus { font-size: 22px; color: #C7D2E3; font-weight: 300; }
+  .pension-result {
+    margin-top: 20px;
+    background: #D8F247;
+    color: #0D5A4E;
+    border-radius: 8px;
+    padding: 18px 20px;
+    display: inline-block;
+  }
+  .pension-result .ttl { font-size: 16px; font-weight: 700; }
+  .pension-result .sub { font-size: 12px; color: #38561F; margin-top: 4px; }
+
+  /* SIMULATION */
+  .sim-stats {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .stat-card {
+    flex: 1;
+    background: #FFFFFF;
+    border: 1px solid #D9D2C2;
+    border-radius: 8px;
+    padding: 16px;
+  }
+  .stat-card .s-label { font-size: 12px; color: #5B5847; margin-bottom: 4px; }
+  .stat-card .s-value { font-size: 20px; font-weight: 700; color: #0D5A4E; }
+  .stat-card .s-value.accent { color: #6E8A1F; }
+  .chart-box { position: relative; height: 280px; margin-bottom: 8px; background: #FFFFFF; border: 1px solid #D9D2C2; border-radius: 8px; padding: 16px; }
+  .assumption-note {
+    font-size: 12px;
+    color: #5B5847;
+    border-left: 3px solid #D9D2C2;
+    padding: 8px 12px;
+    margin-top: 12px;
+  }
+
+  /* BROKER COMPARISON */
+  .broker-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 8px;
+  }
+  .broker-card {
+    background: #FFFFFF;
+    border: 1px solid #D9D2C2;
+    border-radius: 8px;
+    padding: 18px;
+  }
+  .broker-card .broker-name { font-size: 13px; font-weight: 700; color: #0D5A4E; margin-bottom: 10px; }
+  .fund-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 10px 0;
+    border-top: 1px solid #EFEAE0;
+  }
+  .fund-row:first-of-type { border-top: none; }
+  .fund-row .fund-name { font-size: 13px; font-weight: 500; color: #14241F; }
+  .fund-row .fund-ticker { font-size: 11px; color: #5B5847; }
+  .fund-row .fund-fee {
+    font-size: 12px;
+    font-weight: 700;
+    color: #38561F;
+    background: #D8F247;
+    padding: 2px 8px;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+  .broker-note { font-size: 12px; color: #5B5847; text-align: center; margin-top: 8px; }
+
+  /* ASSET CLASS FUND CARDS */
+  .asset-card {
+    background: #FFFFFF;
+    border: 1px solid #D9D2C2;
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+  }
+  .asset-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .asset-card-head h3 { font-size: 15px; font-weight: 700; color: #0D5A4E; }
+  .asset-card-head .a-fee {
+    font-size: 12px;
+    font-weight: 700;
+    color: #38561F;
+    background: #D8F247;
+    padding: 2px 8px;
+    border-radius: 10px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .asset-card-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 10px;
+  }
+  .asset-col .a-col-label { font-size: 11px; font-weight: 700; color: #6E8A1F; margin-bottom: 4px; }
+  .asset-col .a-tickers { font-size: 13px; color: #14241F; line-height: 1.7; }
+  .asset-card-desc { font-size: 13px; color: #5B5847; border-top: 1px solid #EFEAE0; padding-top: 10px; }
+
+  /* ZERO FUND CALLOUT */
+  .zero-callout {
+    background: #0D5A4E;
+    color: #F5F1EA;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px 0 0;
+  }
+  .zero-callout h3 { font-size: 15px; font-weight: 700; color: #D8F247; margin-bottom: 10px; }
+  .zero-callout p { font-size: 13px; color: #E2E6DD; margin-bottom: 8px; }
+  .zero-callout p:last-child { margin-bottom: 0; }
+
+  /* 3-STEP GUIDE */
+  .guide-step {
+    display: flex;
+    gap: 16px;
+    padding: 18px 0;
+    border-top: 1px solid #D9D2C2;
+  }
+  .guide-step:first-of-type { border-top: none; padding-top: 0; }
+  .guide-num {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #0D5A4E;
+    color: #D8F247;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .guide-step h3 { font-size: 15px; font-weight: 700; color: #0D5A4E; margin-bottom: 4px; }
+  .guide-step p { font-size: 13px; color: #5B5847; }
+
+  /* ANNUITY SECTION */
+  .annuity-section {
+    background: #284C7D;
+    color: #F5F1EA;
+  }
+  .annuity-section .label { color: #D8F247; }
+  .annuity-section h2 { color: #FFFFFF; }
+  .annuity-section .lede { color: #C7D2E3; }
+  .annuity-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .annuity-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    padding: 18px;
+  }
+  .annuity-card .a-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #284C7D;
+    background: #D8F247;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+  .annuity-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; color: #FFFFFF; }
+  .annuity-card p { font-size: 13px; color: #C7D2E3; }
+  .annuity-flow {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .annuity-flow-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    text-align: center;
+  }
+  .annuity-step-box {
+    background: #F5F1EA;
+    color: #14241F;
+    border-radius: 8px;
+    padding: 14px 18px;
+    min-width: 130px;
+  }
+  .annuity-step-box .a-label { font-size: 11px; color: #5B5847; margin-bottom: 4px; }
+  .annuity-step-box .a-value { font-size: 14px; font-weight: 700; color: #0D5A4E; }
+  .annuity-arrow { font-size: 18px; color: #C7D2E3; }
+  .annuity-note {
+    font-size: 12px;
+    color: #C7D2E3;
+    border-left: 3px solid rgba(255,255,255,0.25);
+    padding: 8px 12px;
+  }
+
+  /* CTA */
+  .cta-section {
+    background: #0D5A4E;
+    color: #F5F1EA;
+    text-align: center;
+    padding: 64px 0;
+  }
+  .cta-section .label { color: #D8F247; }
+  .cta-section h2 { color: #FFFFFF; font-size: 26px; margin-bottom: 12px; }
+  .cta-section .cta-sub {
+    font-size: 14px;
+    color: #F5F1EA;
+    opacity: 0.8;
+    margin-bottom: 28px;
+  }
+  .cta-button {
+    display: inline-block;
+    background: #D8F247;
+    color: #0D5A4E;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 16px 36px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-bottom: 18px;
+  }
+  .cta-secondary {
+    font-size: 13px;
+    color: #F5F1EA;
+    opacity: 0.65;
+  }
+  .form-embed {
+    margin-top: 32px;
+    background: rgba(255,255,255,0.06);
+    border: 1px dashed rgba(255,255,255,0.3);
+    border-radius: 8px;
+    padding: 24px;
+    font-size: 13px;
+    color: #C7D2E3;
+  }
+
+  @media (max-width: 600px) {
+    .concept-grid { grid-template-columns: 1fr; }
+    .broker-grid { grid-template-columns: 1fr; }
+    .pension-row { flex-direction: column; }
+    .pension-plus { transform: rotate(90deg); }
+    .annuity-grid { grid-template-columns: 1fr; }
+    .annuity-flow-row { flex-direction: column; }
+    .annuity-arrow { transform: rotate(90deg); }
+    .asset-card-cols { grid-template-columns: 1fr; gap: 8px; }
+    .hero h1 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="series-bar">
+  방학에 시작하는 엄마의 돈공부 &nbsp;·&nbsp; <span class="ep-title">EPISODE 02. 스타벅스로 연금 맞벌이 시작하기</span>
+</div>
+
+<div class="header">
+  <div class="wrap">
+    <div class="wordmark">Grace<span>of</span>Wealth</div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">GRACE OF WEALTH · 엄마들을 위한 은퇴 준비</div>
+    <h1>스타벅스로<br><em>연금 맞벌이</em> 시작하기</h1>
+    <p>방학 때 아이들 보면서도, 주식 똥손이어도 괜찮아요.<br>매달 100불이면 충분합니다.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="label">STEP 1 · 개념 잡기</div>
+    <h2>알아야 할 건 딱 3가지</h2>
+    <p class="lede">스타벅스, 월마트, 애플, 메타. 우리가 다 아는 회사들을 한 바구니에 담은 것이 ETF예요.</p>
+    <div class="concept-grid">
+      <div class="concept-card">
+        <div class="tag">개념 1</div>
+        <h3>ETF란</h3>
+        <p>수백 개 우량기업 주식을 한 번에 담은 투자 바구니. 한 종목에 몰아넣지 않아 분산투자가 됩니다.</p>
+      </div>
+      <div class="concept-card">
+        <div class="tag">개념 2</div>
+        <h3>저비용 인덱스</h3>
+        <p>운용보수를 최대한 낮춘 ETF·펀드 상품. 수수료가 적을수록 내 돈이 더 많이 남습니다.</p>
+      </div>
+      <div class="concept-card">
+        <div class="tag">개념 3</div>
+        <h3>Roth IRA</h3>
+        <p>세후 소득으로 납입하고, 은퇴 후 인출 시 비과세 혜택을 받는 개인은퇴계좌입니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="label">STEP 2 · 자세히 알아보기</div>
+    <h2>엄마도 만들 수 있는 Roth IRA</h2>
+    <p class="lede">"나는 일을 안 하는데 가입할 수 있나요?" 가장 많이 받는 질문이에요. 배우자에게 근로소득이 있다면, 전업맘도 본인 명의로 Roth IRA를 만들 수 있습니다(배우자 IRA).</p>
+    <div class="roth-callout">
+      <div class="roth-fact">
+        <div class="f-label">가입 자격</div>
+        <div class="f-value">본인 또는 배우자에게 근로소득이 있으면 가입 가능 (배우자 IRA 포함)</div>
+      </div>
+      <div class="roth-fact">
+        <div class="f-label">2026년 납입 한도</div>
+        <div class="f-value">50세 미만 연 $7,500 · 50세 이상 연 $8,600</div>
+      </div>
+      <div class="roth-fact">
+        <div class="f-label">월 100불 투자 시</div>
+        <div class="f-value">연 $1,200 납입 — 한도의 16% 수준, 여유 있게 시작 가능</div>
+      </div>
+      <div class="roth-fact">
+        <div class="f-label">소득 상한 (부부합산)</div>
+        <div class="f-value">MAGI $242,000 미만 전액 가능 · $252,000 이상 가입 불가</div>
+      </div>
+      <div class="roth-fact">
+        <div class="f-label">세제 혜택</div>
+        <div class="f-value">세후 납입, 인출 시 비과세 — 수익에 대한 세금 신고 부담 없음</div>
+      </div>
+      <div class="roth-fact">
+        <div class="f-label">인출 규정</div>
+        <div class="f-value">납입원금은 언제든 페널티 없이 인출 가능 · 수익금은 59.5세 이후 + 계좌 개설 5년 경과 시 비과세</div>
+      </div>
+    </div>
+    <div class="roth-why">
+      <b>왜 Roth IRA가 최적일까요?</b><br>
+      지금 세금을 내고 넣어두면, 65세에 찾을 때는 수익까지 전부 비과세입니다. 30년간 불어난 자산이 클수록 이 차이는 더 커져요. 401(k) 같은 회사 은퇴계좌가 없는 전업맘에게는 가장 현실적인 선택지입니다.
+    </div>
+  </div>
+</section>
+
+<section class="pension-section">
+  <div class="wrap">
+    <div class="label">STEP 3 · 구조 이해하기</div>
+    <h2>이미 연금 맞벌이를 하고 계셨다면?</h2>
+    <p class="lede">남편의 소셜시큐리티 연금 50% 수급권에, 내 저비용 인덱스 자산을 더하면 두 개의 소득원이 생깁니다.</p>
+    <div class="pension-structure">
+      <div class="pension-row">
+        <div class="pension-box">
+          <div class="num">소득원 1</div>
+          <div class="ttl">배우자 연금<br>50% 수급권</div>
+        </div>
+        <div class="pension-plus">+</div>
+        <div class="pension-box">
+          <div class="num">소득원 2</div>
+          <div class="ttl">내 저비용 인덱스<br>Roth IRA 자산</div>
+        </div>
+      </div>
+      <div class="pension-result">
+        <div class="ttl">= 연금 맞벌이 구조</div>
+        <div class="sub">일을 하지 않아도 두 개의 소득원이 생깁니다</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="label">STEP 4 · 숫자로 확인하기</div>
+    <h2>매달 100불, 30년이면</h2>
+    <p class="lede">35세부터 65세까지 매달 100불씩 저비용 인덱스에 투자했을 때 자산 변화입니다.</p>
+    <div class="sim-stats">
+      <div class="stat-card">
+        <div class="s-label">총 납입원금</div>
+        <div class="s-value">$36,000</div>
+      </div>
+      <div class="stat-card">
+        <div class="s-label">65세 예상 자산 (연 7%)</div>
+        <div class="s-value accent">$121,997</div>
+      </div>
+    </div>
+    <div class="chart-box">
+      <canvas id="simChart" role="img" aria-label="35세부터 65세까지 매달 100달러씩 인덱스펀드에 투자했을 때 자산 증가 그래프. 누적 납입원금은 3만6천 달러이며, 연 7% 수익률 시 약 12만2천 달러, 연 10% 수익률 시 약 22만6천 달러가 된다.">35세부터 65세까지 매달 100달러 투자 시 자산 증가 그래프</canvas>
+    </div>
+    <div class="assumption-note">
+      위 수치는 연 7%·10% 평균 수익률을 가정한 시뮬레이션이며, 실제 수익률은 시장 상황에 따라 달라질 수 있습니다. 은퇴 시점에 종신연금(인컴 애뉴이티)으로 전환할 경우 월 수령액은 전환 시점 금리·연령·상품 조건에 따라 달라지며, 보장된 수치가 아닙니다.
+    </div>
+  </div>
+</section>
+
+<section class="annuity-section">
+  <div class="wrap">
+    <div class="label">STEP 5 · 평생 소득으로 바꾸기</div>
+    <h2>모은 돈을 종신연금(Annuity)으로</h2>
+    <p class="lede">65세에 모인 목돈을 그대로 두지 않고, 일부를 연금화하면 평생 매달 일정 금액을 받을 수 있습니다. 시장이 출렁여도 내 수령액은 흔들리지 않아요.</p>
+    <div class="annuity-flow">
+      <div class="annuity-flow-row">
+        <div class="annuity-step-box">
+          <div class="a-label">1</div>
+          <div class="a-value">저비용 인덱스로<br>30년간 자산 형성</div>
+        </div>
+        <div class="annuity-arrow">→</div>
+        <div class="annuity-step-box">
+          <div class="a-label">2</div>
+          <div class="a-value">65세, 목돈의<br>일부를 연금화</div>
+        </div>
+        <div class="annuity-arrow">→</div>
+        <div class="annuity-step-box">
+          <div class="a-label">3</div>
+          <div class="a-value">평생 매달<br>고정 소득 수령</div>
+        </div>
+      </div>
+    </div>
+    <div class="annuity-card" style="margin-bottom: 16px;">
+      <div class="a-tag">ANNUITY란</div>
+      <h3>목돈을 평생 소득으로 바꿔주는 보험 상품</h3>
+      <p>보험사에 목돈을 맡기면, 그 대가로 평생 동안 정해진 금액을 매달 지급받는 구조입니다. 내가 얼마나 오래 살든 수령액은 끊기지 않아서, '오래 사는 리스크'를 보험사가 대신 떠안아 주는 셈이에요.</p>
+    </div>
+    <div class="annuity-note">
+      종신연금 수령액은 전환 시점의 금리, 연령, 생존자 보장(joint life) 옵션 등에 따라 결정되며 가입 시점마다 다릅니다. 보통 목돈 전액이 아닌 일부만 연금화해 유동성을 남겨두는 전략을 함께 고려합니다.
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="label">STEP 6 · 어디서 시작할까</div>
+    <h2>저비용 인덱스, 이렇게 고르세요</h2>
+    <p class="lede">미국 3대 증권사에서 수수료가 가장 낮기로 유명한 대표 저비용 인덱스 상품이에요. 앱 검색창에 영어 약자(티커)를 쳐보세요!</p>
+    <div class="broker-grid">
+      <div class="broker-card">
+        <div class="broker-name">CHARLES SCHWAB</div>
+        <div class="fund-row">
+          <div>
+            <div class="fund-name">Schwab S&amp;P 500 Index</div>
+            <div class="fund-ticker">SWPPX · 미국 대형주 500개</div>
+          </div>
+          <div class="fund-fee">0.02%</div>
+        </div>
+        <div class="fund-row">
+          <div>
+            <div class="fund-name">Schwab Total Stock Market Index</div>
+            <div class="fund-ticker">SWTSX · 미국 전체 시장</div>
+          </div>
+          <div class="fund-fee">0.03%</div>
+        </div>
+        <div class="fund-row">
+          <div>
+            <div class="fund-name">Schwab International Index</div>
+            <div class="fund-ticker">SWISX · 선진국 해외주식</div>
+          </div>
+          <div class="fund-fee">0.06%</div>
+        </div>
+      </div>
+      <div class="broker-card">
+        <div class="broker-name">FIDELITY</div>
+        <div class="fund-row">
+          <div>
+            <div class="fund-name">Fidelity ZERO Total Market Index</div>
+            <div class="fund-ticker">FZROX · 미국 전체 시장</div>
+          </div>
+          <div class="fund-fee">0.00%</div>
+        </div>
+        <div class="fund-row">
+          <div>
+            <div class="fund-name">Fidelity 500 Index</div>
+            <div class="fund-ticker">FXAIX · 미국 대형주 500개</div>
+          </div>
+          <div class="fund-fee">0.015%</div>
+        </div>
+        <div class="fund-row">
+          <div>
+            <div class="fund-name">Fidelity ZERO International Index</div>
+            <div class="fund-ticker">FZILX · 선진국 해외주식</div>
+          </div>
+          <div class="fund-fee">0.00%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="label">STEP 7 · 핵심 정리</div>
+    <h2>왕초보도 바로 따라 하는 '성공 투자 3단계'</h2>
+    <p class="lede">투자가 어렵게 느껴진다면 이 세 가지만 기억하세요. 복잡한 분석보다 훨씬 강력한 힘을 발휘할 거예요!</p>
+    <div>
+      <div class="guide-step">
+        <div class="guide-num">1</div>
+        <div>
+          <h3>딱 하나만 고른다면 '미국 전체 시장'을 사세요</h3>
+          <p>이것저것 고르기 힘들 땐 VTI(ETF)나 FSKAX(펀드) 하나면 충분해요. 이 단 한 조각만 가져도 약 4,000개의 미국 기업 전체를 내 장바구니에 담는 마법 같은 효과를 볼 수 있습니다.</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <div class="guide-num">2</div>
+        <div>
+          <h3>'숨은 수수료'를 아껴서 나에게 선물하세요</h3>
+          <p>수수료 1%와 0.03%는 아주 작아 보이지만, 30년 뒤에는 집 한 채 값이 왔다 갔다 할 정도로 큰 차이를 만든답니다. 내 소중한 수익을 운용사에 떼이지 않도록, 반드시 보수가 0.1%도 안 되는 '착한 상품'을 고르는 습관을 지녀보세요.</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <div class="guide-num">3</div>
+        <div>
+          <h3>어떤 날씨에도 흔들리지 말고 '계속' 하세요</h3>
+          <p>인덱스 투자에서 실패하는 유일한 이유는 중간에 포기하기 때문이에요. 시장이 잠시 흔들려도 "오히려 싸게 살 기회네!"라고 생각하며 묵묵히 투자를 이어가 보세요. (자동화가 그 핵심입니다.) 그 인내심이 결국 여러분을 경제적 자유로 안내해 줄 거예요.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+<div class="footer">
+  <div class="wrap">
+    <a class="prev-ep" href="https://summer-qog0k8qyb-redbookretirements-projects.vercel.app">
+      <div class="prev-tag">◀ EPISODE 01</div>
+      <div class="prev-title">방학에 시작하는 엄마의 돈공부 · 방학때 일하지 않고 돈버는 방법</div>
+    </a>
+    Grace of Wealth · Grace Shim (심우경)
+  </div>
+</div>
+
+<div class="cta-section">
+  <div class="wrap">
+    <h2>이번 여름,<br>가족의 재정을 다시 세웁니다.</h2>
+    <p class="cta-sub">7월 CA 부에나 파크 · 다운타운LA 상담</p>
+    <a href="https://money-garden-five.vercel.app" class="cta-button">우리집 재정상담</a>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const ages = [35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65];
+const contrib = [0,1200,2400,3600,4800,6000,7200,8400,9600,10800,12000,13200,14400,15600,16800,18000,19200,20400,21600,22800,24000,25200,26400,27600,28800,30000,31200,32400,33600,34800,36000];
+const r7 = [0,1239,2568,3993,5521,7159,8916,10800,12820,14986,17308,19799,22469,25333,28404,31696,35227,39013,43072,47425,52093,57098,62465,68219,74390,81007,88102,95711,103869,112617,121997];
+const r10 = [0,1257,2645,4178,5872,7744,9811,12095,14618,17405,20484,23886,27644,31795,36381,41447,47044,53226,60056,67602,75937,85145,95317,106555,118969,132683,147834,164570,183059,203485,226049];
+
+new Chart(document.getElementById('simChart'), {
+  type: 'line',
+  data: {
+    labels: ages,
+    datasets: [
+      { label: '납입원금', data: contrib, borderColor: '#B7AF98', borderDash: [4,3], borderWidth: 2, pointRadius: 0, fill: false },
+      { label: '연 7%', data: r7, borderColor: '#0D5A4E', borderWidth: 2.5, pointRadius: 0, fill: false },
+      { label: '연 10%', data: r10, borderColor: '#6E8A1F', borderWidth: 2, pointRadius: 0, fill: false }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        display: true,
+        position: 'top',
+        align: 'start',
+        labels: { boxWidth: 10, boxHeight: 10, font: { size: 12 }, color: '#5B5847' }
+      }
+    },
+    scales: {
+      x: { title: { display: true, text: '나이', font: { size: 12 } }, ticks: { maxTicksLimit: 7, font: { size: 11 } } },
+      y: { title: { display: true, text: '자산 ($)', font: { size: 12 } }, ticks: { callback: (v) => '$' + (v/1000) + 'K', font: { size: 11 } } }
+    }
+  }
+});
+</script>
+
+</body>
+</html>
